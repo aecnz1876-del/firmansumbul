@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firman Sumbul</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+body{background:#000;color:#fff;overflow-x:hidden;}
+
+video{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+.overlay{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.7);
+z-index:-1;
+}
+
+section{padding:120px 10%;text-align:center;}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:20px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:10px;
+}
+
+/* MODAL */
+.profile-modal{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:1000;
+}
+
+.profile-box{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+text-align:center;
+width:300px;
+position:relative;
+}
+
+.profile-box img{
+width:120px;
+height:120px;
+border-radius:50%;
+margin-bottom:15px;
+}
+
+.close-btn{
+position:absolute;
+top:10px;
+right:15px;
+font-size:25px;
+cursor:pointer;
+}
+
+button{
+margin:5px;
+padding:8px 15px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<!-- VIDEO BACKGROUND -->
+<video autoplay muted loop>
+<source src="video/video.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<section>
+<h1>FIRMAN SUMBUL</h1>
+<h2>SQUAD 5G</h2>
+
+<div class="grid">
+<div class="card" onclick="openProfile('isan')">
+<img src="img/isan.jpg">
+<h3>ISAN</h3>
+</div>
+
+<div class="card" onclick="openProfile('melly')">
+<img src="img/melly.jpg">
+<h3>MELLY</h3>
+</div>
+
+<div class="card" onclick="openProfile('mita')">
+<img src="img/mita.jpg">
+<h3>MITA</h3>
+</div>
+
+<div class="card" onclick="openProfile('shafa')">
+<img src="img/shafa.jpg">
+<h3>SHAFA</h3>
+</div>
+
+<div class="card" onclick="openProfile('aksel')">
+<img src="img/aksel.jpg">
+<h3>AKSEL</h3>
+</div>
+</div>
+</section>
+
+<!-- AUDIO -->
+<audio id="isanMusic" src="music/isan.mp3"></audio>
+<audio id="mellyMusic" src="music/melly.mp3"></audio>
+<audio id="mitaMusic" src="music/mita.mp3"></audio>
+<audio id="shafaMusic" src="music/shafa.mp3"></audio>
+<audio id="akselMusic" src="music/aksel.mp3"></audio>
+
+<!-- MODALS -->
+
+<div id="profile-isan" class="profile-modal">
+<div class="profile-box">
+<span class="close-btn" onclick="closeProfile('isan')">&times;</span>
+<img src="img/isan.jpg">
+<h3>ISAN</h3>
+<button onclick="playMusic('isan')">▶ Play</button>
+<button onclick="stopMusic('isan')">⛔ Stop</button>
+</div>
+</div>
+
+<div id="profile-melly" class="profile-modal">
+<div class="profile-box">
+<span class="close-btn" onclick="closeProfile('melly')">&times;</span>
+<img src="img/melly.jpg">
+<h3>MELLY</h3>
+<button onclick="playMusic('melly')">▶ Play</button>
+<button onclick="stopMusic('melly')">⛔ Stop</button>
+</div>
+</div>
+
+<div id="profile-mita" class="profile-modal">
+<div class="profile-box">
+<span class="close-btn" onclick="closeProfile('mita')">&times;</span>
+<img src="img/mita.jpg">
+<h3>MITA</h3>
+<button onclick="playMusic('mita')">▶ Play</button>
+<button onclick="stopMusic('mita')">⛔ Stop</button>
+</div>
+</div>
+
+<div id="profile-shafa" class="profile-modal">
+<div class="profile-box">
+<span class="close-btn" onclick="closeProfile('shafa')">&times;</span>
+<img src="img/shafa.jpg">
+<h3>SHAFA</h3>
+<button onclick="playMusic('shafa')">▶ Play</button>
+<button onclick="stopMusic('shafa')">⛔ Stop</button>
+</div>
+</div>
+
+<div id="profile-aksel" class="profile-modal">
+<div class="profile-box">
+<span class="close-btn" onclick="closeProfile('aksel')">&times;</span>
+<img src="img/aksel.jpg">
+<h3>AKSEL</h3>
+<button onclick="playMusic('aksel')">▶ Play</button>
+<button onclick="stopMusic('aksel')">⛔ Stop</button>
+</div>
+</div>
+
+<script>
+const musicMap={
+isan:document.getElementById("isanMusic"),
+melly:document.getElementById("mellyMusic"),
+mita:document.getElementById("mitaMusic"),
+shafa:document.getElementById("shafaMusic"),
+aksel:document.getElementById("akselMusic")
+};
+
+function stopAll(){
+Object.values(musicMap).forEach(audio=>{
+audio.pause();
+audio.currentTime=0;
+});
+}
+
+function playMusic(name){
+stopAll();
+musicMap[name].play().catch(()=>{});
+}
+
+function stopMusic(name){
+musicMap[name].pause();
+musicMap[name].currentTime=0;
+}
+
+function openProfile(name){
+document.getElementById("profile-"+name).style.display="flex";
+}
+
+function closeProfile(name){
+stopMusic(name);
+document.getElementById("profile-"+name).style.display="none";
+}
+</script>
+
+</body>
+</html>

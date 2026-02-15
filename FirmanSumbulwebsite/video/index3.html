@@ -1,0 +1,56 @@
+<script>
+const bgMusic=document.getElementById("bgMusic");
+
+const musicMap={
+isan:document.getElementById("isanMusic"),
+melly:document.getElementById("mellyMusic"),
+mita:document.getElementById("mitaMusic"),
+shafa:document.getElementById("shafaMusic"),
+aksel:document.getElementById("akselMusic")
+};
+
+document.addEventListener("click",function init(){
+bgMusic.play().catch(()=>{});
+document.removeEventListener("click",init);
+});
+
+function stopAll(){
+Object.values(musicMap).forEach(a=>{
+a.pause();a.currentTime=0;
+});
+}
+
+function playMusic(name){
+stopAll();
+bgMusic.pause();
+musicMap[name].play().catch(()=>{});
+}
+
+function stopMusic(name){
+musicMap[name].pause();
+musicMap[name].currentTime=0;
+bgMusic.play().catch(()=>{});
+}
+
+function openProfile(name){
+bgMusic.pause();
+document.getElementById("profile-"+name).style.display="flex";
+}
+
+function closeProfile(name){
+stopAll();
+document.getElementById("profile-"+name).style.display="none";
+bgMusic.play().catch(()=>{});
+}
+
+function openLightbox(src){
+document.getElementById("lightbox").style.display="flex";
+document.getElementById("lightbox-img").src=src;
+}
+
+function closeLightbox(){
+document.getElementById("lightbox").style.display="none";
+}
+</script>
+</body>
+</html>
